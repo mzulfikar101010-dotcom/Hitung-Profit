@@ -299,23 +299,63 @@ input[type=text].pf-in.w{width:100%;text-align:left}
 .plat .seg-b.on[data-plat=tiktok]{color:#111;background:#fff}
 .plat .seg-b.on[data-plat=shopee]{color:#fff;background:#ee4d2d}
 @media (prefers-color-scheme:dark){.plat .seg-b.on[data-plat=tiktok]{color:#fff;background:#2a2f3c}}
+/* dua skema bagi hasil */
+.schemebar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.stabs{display:flex;gap:6px;flex-wrap:wrap}
+.stab{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;color:var(--muted);font:inherit;font-weight:600;font-size:14px}
+.stab small{font-weight:400;font-size:12px}
+.stab.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.cutoff{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.cutoff input{width:auto}
+/* login */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#loginScreen{display:none;max-width:420px;margin:48px auto 0}
+#loginScreen .panel{padding:22px}
+#loginScreen h2{font-size:20px;margin:0 0 4px;text-align:center}
+.rolesw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 14px}
+.rolesw button{padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-weight:600;color:var(--muted)}
+.rolesw button small{display:block;font-weight:400;font-size:12px}
+.rolesw button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.acct.inv .av{background:linear-gradient(135deg,#4f5fe8,#0f9b95 50%,#d9488b)}
+/* mode investor */
+.invbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.invbar h2{font-size:16px;margin:0}
+.invflt{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.invflt .lbl{font-size:12px;color:var(--muted);margin-right:2px}
+.tbadge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--gray-bg);color:var(--text);white-space:nowrap;margin-top:4px}
+.tbadge i{width:8px;height:8px;border-radius:50%;background:var(--c);display:inline-block}
+.tbadge.sp{color:#ee4d2d}
+.cards.five{grid-template-columns:repeat(5,1fr)}
+.cards.five .stat strong{font-size:19px}
+.stat.invc strong{color:var(--accent)}
+.ro{color:var(--muted);font-size:12px}
+.jatah td,.jatah th{padding:10px 14px}
+.jatah tr.me td{background:var(--accent-soft);font-weight:600}
+.secbox{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px}
+.secbox h3{margin:0 0 4px;font-size:15px}
+.secbox .tablewrap{margin-top:10px}
+.invrow{display:grid;grid-template-columns:1.2fr 1.4fr 90px 34px;gap:8px;align-items:end;margin-bottom:8px}
+@media (max-width:860px){.cards.five{grid-template-columns:1fr 1fr}.invrow{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hdr">
-    <div><h1>Hitung Profit</h1><p class="sub">Data tersimpan otomatis di Google Spreadsheet. Cukup upload file terbaru, modal dan owner tidak perlu diulang.</p></div>
-    <div class="pf-tools"><span class="sync" id="sync"></span>
+    <div><h1>Hitung Profit</h1><p class="sub" id="hdrSub">Data tersimpan otomatis di Google Spreadsheet. Cukup upload file terbaru, modal dan owner tidak perlu diulang.</p></div>
+    <div class="pf-tools"><span class="sync" id="sync"></span><span class="muted" id="whoami" style="font-size:12.5px"></span>
       <button class="ib" id="btnReload" data-tip="Muat ulang data dari Spreadsheet" style="display:none"><i data-ic="reset"></i></button>
-      <button class="ib" id="btnConn" data-tip="Sambungan Google Spreadsheet"><i data-ic="link"></i></button></div>
+      <button class="ib" id="btnLogout" data-tip="Kunci aplikasi (PIN diminta lagi)" style="display:none">Kunci</button></div>
   </div>
 
-  <div class="panel" id="connBox" style="display:none">
-    <b>Sambungkan ke Google Spreadsheet</b>
-    <p class="hint">Cukup sekali di tiap perangkat. Cara mendapatkan URL dan kunci ada di README.</p>
-    <label for="cUrl">URL Web app (diakhiri /exec)</label><input type="text" id="cUrl">
-    <label for="cKey" style="margin-top:8px">Kunci rahasia</label><input type="password" id="cKey">
-    <div class="f-row2"><button class="btn primary" id="cSave">Sambungkan</button><button class="btn" id="cForget">Lupakan di perangkat ini</button></div>
+  <div id="loginScreen">
+    <div class="panel">
+      <h2>Masukkan PIN</h2>
+      <p class="sub" style="text-align:center">PIN diatur di Code.gs.</p>
+      <div id="urlWrap"><label for="cUrl">URL Web app (diakhiri /exec), cukup sekali di perangkat ini</label><input type="text" id="cUrl" style="margin-bottom:10px"></div>
+      <label for="cKey" id="cKeyLbl" class="sr">PIN</label><input type="password" id="cKey" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" placeholder="••••" style="text-align:center;font-size:26px;letter-spacing:.4em;padding:12px">
+      <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:var(--text)"><input type="checkbox" id="cRemember" checked style="width:auto"> Ingat PIN di perangkat ini</label>
+      <div class="f-row2"><button class="btn primary" id="cSave" style="flex:1;justify-content:center">Buka</button></div>
+    </div>
   </div>
   <div class="notice" id="notice"></div>
 
@@ -326,12 +366,20 @@ input[type=text].pf-in.w{width:100%;text-align:left}
   </div>
 
   <div id="app">
-    <div class="storebar">
+    <div class="invbar" id="invbar">
+      <div><h2>Laporan bagi hasil (internal)</h2><div class="muted" style="font-size:12.5px" id="invSub"></div></div>
+      <div class="pf-tools" id="invAdminTools"><button type="button" class="btn" data-act="investors" data-tip="Atur persen bagi hasil, nama, dan bagian tiap investor">Kelola investor</button><button type="button" class="btn" id="btnToStores" data-tip="Kembali ke pilihan akun untuk upload dan isi modal">Kelola toko</button></div>
+    </div>
+    <div class="invflt" id="invflt">
+      <div class="chips" id="fAcct"><span class="lbl">Akun</span></div>
+      <div class="chips" id="fPlat"><span class="lbl">Toko</span></div>
+    </div>
+    <div class="storebar" id="storebar">
       <div class="who"><span class="av" id="sbAv"></span><div><b id="sbName"></b><div class="muted" style="font-size:12px" id="sbPlat"></div></div><button type="button" class="btn" id="btnAcct" data-tip="Pindah ke akun lain">Ganti akun</button></div>
       <div class="seg plat" id="platSw"><button type="button" class="seg-b" data-plat="tiktok">TikTok Shop</button><button type="button" class="seg-b" data-plat="shopee">Shopee</button></div>
     </div>
-    <div class="ownsw"><span>Lihat data milik:</span><button class="ownb" data-own="1">Owner 1</button><button class="ownb" data-own="2">Owner 2</button></div>
-    <div class="drops one">
+    <div class="ownsw" id="ownsw"><span>Lihat data milik:</span><button class="ownb" data-own="1">Owner 1</button><button class="ownb" data-own="2">Owner 2</button></div>
+    <div class="drops one" id="drops">
       <div class="drop" id="drop">
         <span class="drop-ic"><i data-ic="upload"></i></span>
         <div><b>Tambah data baru</b><small id="dropHint"></small><div class="fname" id="dataInfo"></div></div>
@@ -341,12 +389,8 @@ input[type=text].pf-in.w{width:100%;text-align:left}
     <input type="file" id="importFile" accept=".json,application/json" hidden>
     <div class="notice" id="newProd"></div>
 
-    <div class="cards">
-      <div class="stat"><span>Total uang cair</span><strong id="cCair">Rp0</strong></div>
-      <div class="stat netc"><span>Total profit <i class="tipi" data-tip="Total uang cair dikurangi modal, operasional, dan komisi investor."><i data-ic="info"></i></i></span><strong id="cProfit">Rp0</strong></div>
-      <div class="stat tdkc"><span>Potongan negatif <i class="tipi" data-tip="Nominal negatif, langsung mengurangi untung tanpa modal."><i data-ic="info"></i></i></span><strong id="cNeg">Rp0</strong></div>
-      <div class="stat netc"><span>Untung bersih <i class="tipi" data-tip="Total profit ditambah potongan negatif."><i data-ic="info"></i></i></span><strong id="cNet">Rp0</strong></div>
-    </div>
+    <div class="schemebar" id="schemeBar"></div>
+    <div class="cards five" id="cards"></div>
 
     <div class="fbar">
       <button class="btn pf-flt" id="btnFilter" data-tip="Tampilkan / sembunyikan filter"><i data-ic="sliders"></i> Filter <b id="fCount">0</b></button>
@@ -544,12 +588,28 @@ function tag(table,rows,key){
   return rows.map(r=>{const x=r.slice();x[col]=P+x[col];return x});
 }
 const save=(table,rows)=>enqueue({action:'upsert',table,rows:tag(table,rows)});
-const ui={own:ls.get('hp_own')||'2',onlyEmpty:false,sort:'',dir:-1,open:new Set(),negOpen:false,ongSort:0,rulesOpen:false};
+const ui={scheme:ls.get('hp_scheme')==='new'?'new':'old',own:ls.get('hp_own')||'2',onlyEmpty:false,sort:'',dir:-1,open:new Set(),negOpen:false,ongSort:0,rulesOpen:false,fAcct:'',fPlat:''};
+/* peran & mode tampilan: 'store' = admin kelola satu toko, 'inv' = laporan investor gabungan (hanya baca) */
+const sess={role:'',nama:''};
+let mode='store';
+const isAdmin=()=>sess.role==='admin';
+/* bagi hasil investor */
+let investors=[];               // [{nama,bagian}]
+const settings={pct:10,cutoff:''}; // persen dari profit per paket; cutoff = tanggal mulai skema baru (YYYY-MM-DD)
+const PCT_KEY='persenInvestor';
+/* Pengaturan bagi hasil disimpan sebagai satu baris khusus di sheet Modal, jadi Code.gs tidak perlu diubah:
+   nama="§bagihasil§", nominal="pengaturan", modal=persen, operasional=daftar investor (JSON) */
+const CFG_NAME='§bagihasil§',CFG_NOM='pengaturan';
+const saveCfg=()=>enqueue({action:'upsert',table:'Modal',rows:[[CFG_NAME,CFG_NOM,String(settings.pct),settings.cutoff,JSON.stringify(investors),'']]});
 const SEP='\u0001';
 let groups=[],visible=[],summary=null,loaded=false;
 
 /* ---------- sambungan & penyimpanan ---------- */
-const conn=()=>({url:ls.get('hp_url'),key:ls.get('hp_key')});
+/* Boleh isi URL Web app di sini supaya tidak perlu diketik saat masuk. Kosong = ditanyakan saat masuk. */
+const API_URL='';
+const ss={get:k=>{try{return sessionStorage.getItem(k)||''}catch(e){return ''}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
+const conn=()=>({url:API_URL||ls.get('hp_url'),key:ls.get('hp_key')||ss.get('hp_key')});
+const forgetKey=()=>{ls.del('hp_key');ss.del('hp_key')};
 async function api(body){
   const c=conn();
   // tanpa header Content-Type khusus, supaya browser tidak mengirim preflight (Apps Script tidak melayaninya)
@@ -567,7 +627,7 @@ async function flush(){
 }
 function syncUI(){
   const s=$('sync');s.className='sync'+(saveFail?' err':'');
-  s.textContent=saveFail?'Gagal menyimpan ('+saveFail+'). Klik untuk coba lagi':(queue.length||pending.size||snapPending)?'Menyimpan…':loaded?'Tersimpan ✓':'';
+  s.textContent=!isAdmin()?'':saveFail?'Gagal menyimpan ('+saveFail+'). Klik untuk coba lagi':(queue.length||pending.size||snapPending)?'Menyimpan…':loaded?'Tersimpan ✓':'';
 }
 $('sync').onclick=()=>{if(saveFail)flush()};
 window.addEventListener('beforeunload',e=>{if(queue.length||pending.size||snapPending){e.preventDefault();e.returnValue=''}});
@@ -584,10 +644,10 @@ function scheduleSnap(){snapPending=true;clearTimeout(snapT);snapT=setTimeout(sn
 /* Rekap tiap owner + periode ditimpa otomatis (satu baris per owner dan periode), tidak perlu tombol simpan */
 function snapRekap(){
   snapPending=false;
-  if(!loaded||$('fSearch').value.trim()){syncUI();return}
+  if(!loaded||mode!=='store'||!isAdmin()||$('fSearch').value.trim()){syncUI();return}
   compute();const T=totals();if(!T.n){syncUI();return}
-  const per=periodText(),old=db.rekap.find(r=>r[1]===ui.own&&r[2]===per);
-  const vals=[ui.own,per,T.n,T.cair,T.m,T.o,T.k,T.p,T.neg,T.net,T.miss].map(v=>String(typeof v==='number'?Math.round(v):v));
+  const per=periodText()+' · '+SCHEME_NAME[ui.scheme],old=db.rekap.find(r=>r[1]===ui.own&&r[2]===per);
+  const vals=[ui.own,per,T.n,T.cair,T.m,T.o,T.inv,T.p,T.neg,T.net,T.miss].map(v=>String(typeof v==='number'?Math.round(v):v));
   if(old&&old.slice(1).join('|')===vals.join('|')){syncUI();return}
   const row=[old?old[0]:new Date().toISOString(),...vals];
   if(old)row.forEach((v,i)=>old[i]=v);else db.rekap.push(row);
@@ -606,7 +666,13 @@ async function load(){
   if(queue.length||pending.size){sendModal();notice('Tunggu sampai semua perubahan tersimpan, lalu muat ulang.');return}
   loaded=false;notice('Memuat data dari Spreadsheet…');$('app').style.display='none';
   try{
-    const {data}=await api({action:'load'});
+    const res=await api({action:'load'}),data=res.data;
+    sess.role=res.role||'admin';sess.nama=res.nama||'';
+    const cfg=(data.Modal||[]).find(r=>r[0]===CFG_NAME);
+    data.Modal=(data.Modal||[]).filter(r=>r[0]!==CFG_NAME);
+    settings.pct=cfg&&String(cfg[2]).trim()!==''&&parseNum(cfg[2])>0?parseNum(cfg[2]):10;
+    settings.cutoff=cfg&&/^\d{4}-\d{2}-\d{2}$/.test(String(cfg[3]||''))?String(cfg[3]):'';
+    try{investors=cfg&&cfg[4]?JSON.parse(cfg[4]).map(x=>({nama:String(x.nama||''),bagian:String(x.bagian??'')})):[]}catch(x){investors=[]}
     dbs={};
     ACCOUNTS.forEach(a=>Object.keys(PLATS).forEach(p=>{dbs[storeKey(a.id,p)]=emptyDb()}));
     // pisahkan baris per toko berdasarkan penanda di kolom pertama (kolom kedua untuk Rekap)
@@ -621,10 +687,18 @@ async function load(){
     each(data.Owner,0,(d,r)=>d.owner.set(r[0],{nama:r[1],owner:String(r[2])}));
     each(data.Aturan,0,(d,r)=>d.rules.push({name:r[0],date:r[1]}));
     each(data.Rekap,1,(d,r)=>{r[1]=String(r[1]);d.rekap.push(r)});
-    loaded=true;notice('');$('connBox').style.display='none';
-    if(cur.acct)useStore();
+    loaded=true;notice('');$('loginScreen').style.display='none';
+    $('whoami').textContent='';
+    $('btnLogout').style.display='';$('btnReload').style.display='';
+    if(mode==='inv')showInvestorView();
+    else if(cur.acct)useStore();
+    else showAcctScreen();
     syncUI();
-  }catch(e){notice('Gagal memuat: '+e.message,true);$('connBox').style.display='block'}
+  }catch(e){
+    notice('Gagal memuat: '+e.message,true);
+    if(/kunci.*salah|pin salah|terlalu banyak pin/i.test(e.message)){forgetKey();if(/kunci.*salah/i.test(e.message))e.message='PIN salah'}
+    showLogin();notice(/pin/i.test(e.message)?e.message:'Gagal memuat: '+e.message,true);
+  }
 }
 
 /* ---------- baca file marketplace ---------- */
@@ -736,7 +810,7 @@ async function parseFile(file){
   return {kind,map:fn(rows,h)};
 }
 async function handleFiles(files){
-  if(!loaded||!cur.acct)return;
+  if(!loaded||!cur.acct||!isAdmin()||mode!=='store')return;
   const msg=[];
   for(const f of files){
     try{
@@ -798,48 +872,100 @@ function orderTotals(){
   return m;
 }
 const MISSING='(order tidak ditemukan di file Semua pesanan)';
+const newSummary=()=>({neg:[],adjN:0,adj:0,missing:0,missMonths:new Set()});
+const STORE_ORDER=ACCOUNTS.flatMap(a=>Object.keys(PLATS).map(p=>storeKey(a.id,p)));
 function compute(){
+  if(mode==='inv'){
+    // gabungan semua akun & toko, semua owner, sesuai filter akun/toko
+    const S=newSummary(),all=[];
+    for(const k of STORE_ORDER){
+      const [a,p]=k.split('.');
+      if((ui.fAcct&&ui.fAcct!==a)||(ui.fPlat&&ui.fPlat!==p))continue;
+      const r=computeOne(k,null);all.push(...r.arr);
+      S.neg.push(...r.S.neg);S.adjN+=r.S.adjN;S.adj+=r.S.adj;S.missing+=r.S.missing;r.S.missMonths.forEach(x=>S.missMonths.add(x));
+    }
+    S.neg.sort((a,b)=>a.bayar-b.bayar);
+    groups=sortGroups(all);summary=S;return;
+  }
+  const r=computeOne(sk(),ui.own);groups=sortGroups(r.arr);summary=r.S;
+}
+function sortGroups(arr){
+  const si=k=>STORE_ORDER.indexOf(k);
+  const byNm=(a,b)=>(mode==='inv'?si(a.sk)-si(b.sk):0)||(a.name<b.name?-1:a.name>b.name?1:0)||a.norm-b.norm;
+  const val={n:g=>g.n,sum:g=>g.sum,per:g=>mode==='inv'?calc(g).gross:calc(g).per,tot:g=>mode==='inv'?calc(g).invTot:calc(g).tot};
+  return arr.sort(ui.sort?(a,b)=>(val[ui.sort](a)-val[ui.sort](b))*ui.dir||byNm(a,b):byNm);
+}
+/* kelompokkan order satu toko. own: '1' / '2' untuk saring owner, null = semua owner */
+function computeOne(key,own){
+  const prev=db;db=dbs[key]||emptyDb();
+  try{return computeCur(key,own)}finally{db=prev}
+}
+function computeCur(key,own){
   const q=$('fSearch').value.trim().toLowerCase(),of=rpOrd.from,ot=rpOrd.to;
-  const m=new Map(),S={neg:[],adjN:0,adj:0,missing:0,missMonths:new Set()};
+  const m=new Map(),S=newSummary(),D=db;
   for(const t of orderTotals().values()){
     const o=db.orders.get(t.id),adj=!!(t.jenis&&t.jenis!=='Pesanan');
     const rel=adj&&t.rel?db.orders.get(t.rel):null;
     const parts=adj?['('+t.jenis+')']:o?o.parts:[MISSING];
     const bases=adj?(rel?rel.bases:parts):o?o.bases:parts;
     const tb=(o&&o.tglBuat)||t.tglBuat,produk=parts.join(' + ');
-    if(isO1(bases)!==(ui.own==='1'))continue;
-    if(q&&!(t.id.includes(q)||produk.toLowerCase().includes(q)))continue;
+    if(own&&isO1(bases)!==(own==='1'))continue;
+    if(q&&!(t.id.toLowerCase().includes(q)||produk.toLowerCase().includes(q)))continue;
     if(of&&(!tb||tb<of))continue;
     if(ot&&(!tb||tb>ot))continue;
+    if(schemeOf(tb||t.tglBayar)!==ui.scheme)continue;
     if(t.pay<0){S.neg.push({id:t.id.replace(/~adj$/,''),bayar:t.pay,tp:t.tglBayar,produk});continue}
     if(!(t.pay>0))continue;
     if(adj){S.adjN++;S.adj+=t.pay;continue}
     if(!o){S.missing++;if(tb)S.missMonths.add(tb.slice(0,7))}
     const name=parts.map(x=>splitName(x,tb)).sort((a,b)=>a<b?-1:a>b?1:0).join(' + ');
-    const norm=Math.round((t.pay-(t.ong+t.aff))*100)/100,key=name+SEP+norm;
-    let g=m.get(key);if(!g){g={key,name,norm,n:0,sum:0,rows:[],min:Infinity,max:-Infinity};m.set(key,g)}
+    const norm=Math.round((t.pay-(t.ong+t.aff))*100)/100,gk=name+SEP+norm,sk0=key;
+    let g=m.get(gk);if(!g){g={key:gk,uid:sk0+SEP+gk,sk:sk0,db:D,scheme:ui.scheme,name,norm,n:0,sum:0,rows:[],min:Infinity,max:-Infinity};m.set(gk,g)}
     g.n++;g.sum+=t.pay;g.min=Math.min(g.min,t.pay);g.max=Math.max(g.max,t.pay);
     g.rows.push({id:t.id,bayar:t.pay,ong:t.ong,aff:t.aff,tb,tp:t.tglBayar});
   }
   S.neg.sort((a,b)=>a.bayar-b.bayar);
+  S.neg.forEach(r=>{r.sk=key});
   const arr=[...m.values()],byName=new Map();
   arr.forEach(g=>{g.amt=g.sum/g.n;(byName.get(g.name)||byName.set(g.name,[]).get(g.name)).push(g)});
   byName.forEach(l=>l.sort((a,b)=>a.norm-b.norm).forEach((g,i)=>{g.label=l.length>1?g.name+' ('+(i+1)+')':g.name}));
-  const byNm=(a,b)=>(a.name<b.name?-1:a.name>b.name?1:0)||a.norm-b.norm;
-  const val={n:g=>g.n,sum:g=>g.sum,per:g=>calc(g).per,tot:g=>calc(g).tot};
-  arr.sort(ui.sort?(a,b)=>(val[ui.sort](a)-val[ui.sort](b))*ui.dir||byNm(a,b):byNm);
-  groups=arr;summary=S;
+  return {arr,S};
 }
-const filled=key=>!!String(db.modal.get(key)?.m??'').trim();
+const filled=g=>!!String(g.db.modal.get(g.key)?.m??'').trim();
+/* Bagi hasil: investor dapat persen dari profit (uang cair − modal×qty − operasional×qty).
+   Kelompok yang rugi tidak memberi bagian investor (bukan minus). */
+/* Skema: order dibuat SEBELUM tanggal cut off = skema lama, PADA/SESUDAH cut off = skema baru.
+   Belum ada cut off = semua order masih skema lama. */
+const schemeOf=d=>settings.cutoff&&d&&d>=settings.cutoff?'new':'old';
+const SCHEME_NAME={old:'Skema lama',new:'Skema baru'};
+const isNewS=()=>ui.scheme==='new';
+const invLabel=()=>isNewS()?'Investor '+fmtPct(settings.pct):'Komisi investor';
+const invCardLabel=()=>isNewS()?'Bagian investor ('+fmtPct(settings.pct)+')':'Komisi investor';
+const schemeText=()=>{
+  const c=settings.cutoff?showDate(settings.cutoff):'';
+  return ui.scheme==='new'?'Skema baru '+fmtPct(settings.pct)+(c?' · order dibuat mulai '+c:''):'Skema lama komisi per order'+(c?' · order dibuat sebelum '+c:'');
+};
 function calc(g){
-  if(!filled(g.key))return {mo:0,op:0,ki:0,per:0,tot:0};
-  const s=db.modal.get(g.key),q=parseNum(s.q)||1,mo=parseNum(s.m)*q,op=parseNum(s.o)*q,ki=parseNum(s.k);
-  return {mo,op,ki,per:g.amt-mo-op-ki,tot:g.sum-(mo+op+ki)*g.n};
+  if(!filled(g))return {mo:0,op:0,ki:0,gross:0,inv:0,per:0,gTot:0,invTot:0,tot:0};
+  const s=g.db.modal.get(g.key),q=parseNum(s.q)||1,mo=parseNum(s.m)*q,op=parseNum(s.o)*q,f=settings.pct/100;
+  const gross=g.amt-mo-op,gTot=g.sum-(mo+op)*g.n;
+  if(g.scheme==='old'){   // skema lama: komisi investor nominal tetap per order (tidak dikali qty)
+    const ki=parseNum(s.k);
+    return {mo,op,ki,gross,inv:ki,per:gross-ki,gTot,invTot:ki*g.n,tot:gTot-ki*g.n};
+  }
+  const invTot=Math.max(0,gTot)*f,inv=g.n?invTot/g.n:0;
+  return {mo,op,gross,inv,per:gross-inv,gTot,invTot,tot:gTot-invTot};
 }
 function totals(){
-  const T={n:0,cair:0,m:0,o:0,k:0,p:0,miss:0,neg:summary.neg.reduce((a,r)=>a+r.bayar,0)};
-  for(const g of groups){const c=calc(g);T.n+=g.n;T.cair+=g.sum;T.m+=c.mo*g.n;T.o+=c.op*g.n;T.k+=c.ki*g.n;T.p+=c.tot;if(!filled(g.key))T.miss++}
+  const T={n:0,cair:0,m:0,o:0,gross:0,inv:0,p:0,miss:0,neg:summary.neg.reduce((a,r)=>a+r.bayar,0)};
+  for(const g of groups){const c=calc(g);T.n+=g.n;T.cair+=g.sum;T.m+=c.mo*g.n;T.o+=c.op*g.n;T.gross+=c.gTot;T.inv+=c.invTot;T.p+=c.tot;if(!filled(g))T.miss++}
   T.net=T.p+T.neg;return T;
+}
+/* jatah tiap investor dari total bagian investor, sesuai angka "bagian" (kosong = sama rata) */
+function jatah(total){
+  const l=investors.filter(x=>x.nama);if(!l.length)return [];
+  const w=l.map(x=>{const v=parseNum(x.bagian);return v>0?v:(String(x.bagian).trim()===''?1:0)}),sw=w.reduce((a,b)=>a+b,0)||1;
+  return l.map((x,i)=>({nama:x.nama,share:w[i]/sw,nominal:total*w[i]/sw}));
 }
 /* Saran untuk nominal baru: pakai isian barang yang sama dengan nominal paling dekat */
 function suggestion(g){
@@ -869,20 +995,62 @@ function productList(){
   }
   return [...m.values()].sort((a,b)=>b.c-a.c);
 }
+const fmtPct=n=>String(Math.round(n*100)/100).replace('.',',')+'%';
+const storeLabel=k=>{const [a,p]=k.split('.');return acctOf(a).name+' · '+PLATS[p]};
+const tbadge=k=>{const [a,p]=k.split('.');return `<span class="tbadge${p==='shopee'?' sp':''}" style="--c:${acctOf(a).color}"><i></i>${esc(storeLabel(k))}</span>`};
 function render(){
   if(!loaded)return;
   compute();
-  document.querySelectorAll('.ownb').forEach(b=>b.classList.toggle('on',b.dataset.own===ui.own));
-  const last=[...db.income.values()].reduce((a,e)=>e.tglBayar>a?e.tglBayar:a,'');
-  const months=[...new Set([...db.orders.values()].map(o=>(o.tglBuat||'').slice(0,7)).filter(Boolean))].sort();
-  $('dataInfo').textContent=db.orders.size+' pesanan, '+db.income.size+' transaksi income tersimpan'+(last?' · pembayaran terakhir '+showDate(last):'')+(months.length?' · pesanan bulan: '+months.map(monthName).join(', '):'');
-  const nBaru=productList().filter(p=>!db.owner.has(p.k)).length,nb=$('newProd');
-  nb.style.display=nBaru?'block':'none';
-  nb.innerHTML=nBaru?`<b>${nBaru} produk baru belum punya owner</b>, sementara dihitung milik owner 2. <button class="btn" data-act="owners">Pilih sekarang</button>`:'';
+  const inv=mode==='inv';
+  $('invbar').style.display=inv?'flex':'none';$('invflt').style.display=inv?'flex':'none';
+  $('invAdminTools').style.display=inv&&isAdmin()?'flex':'none';
+  ['storebar','ownsw','drops'].forEach(id=>{$(id).style.display=inv?'none':''});
+  if(inv){
+    $('newProd').style.display='none';
+    $('invSub').textContent='Hanya untuk admin, gabungan semua akun dan toko. Bagian investor '+fmtPct(settings.pct)+' dari profit tiap paket.';
+    renderInvFilters();
+  }else{
+    document.querySelectorAll('.ownb').forEach(b=>b.classList.toggle('on',b.dataset.own===ui.own));
+    const last=[...db.income.values()].reduce((a,e)=>e.tglBayar>a?e.tglBayar:a,'');
+    const months=[...new Set([...db.orders.values()].map(o=>(o.tglBuat||'').slice(0,7)).filter(Boolean))].sort();
+    $('dataInfo').textContent=db.orders.size+' pesanan, '+db.income.size+' transaksi income tersimpan'+(last?' · pembayaran terakhir '+showDate(last):'')+(months.length?' · pesanan bulan: '+months.map(monthName).join(', '):'');
+    const nBaru=productList().filter(p=>!db.owner.has(p.k)).length,nb=$('newProd');
+    nb.style.display=nBaru?'block':'none';
+    nb.innerHTML=nBaru?`<b>${nBaru} produk baru belum punya owner</b>, sementara dihitung milik owner 2. <button class="btn" data-act="owners">Pilih sekarang</button>`:'';
+  }
   const nf=[$('fSearch').value.trim(),rpPay.from||rpPay.to,rpOrd.from||rpOrd.to].filter(Boolean).length;
   $('fCount').textContent=nf;$('btnFilter').classList.toggle('on',$('filterPanel').classList.contains('open'));
   $('fSummary').textContent=periodText();
-  renderProfit();
+  renderSchemeBar();
+  inv?renderInv():renderProfit();
+}
+function renderSchemeBar(){
+  const c=settings.cutoff?showDate(settings.cutoff):'';
+  const tab=(k,t,sub)=>`<button type="button" class="stab${ui.scheme===k?' on':''}" data-scheme="${k}">${t}<small>${sub}</small></button>`;
+  $('schemeBar').innerHTML=`<div class="stabs">${tab('old','Skema lama','komisi per order'+(c?' · order sebelum '+c:' · semua order'))}${tab('new','Skema baru '+fmtPct(settings.pct),'dari profit'+(c?' · order mulai '+c:' · belum ada cut off'))}</div>`+
+    `<label class="cutoff" data-tip="Order yang DIBUAT sebelum tanggal ini masuk skema lama, mulai tanggal ini masuk skema baru. Berlaku untuk semua akun dan toko.">Tanggal cut off <input type="date" id="cutoffIn" value="${esc(settings.cutoff)}"></label>`;
+}
+function renderInvFilters(){
+  const chip=(attr,v,t,on)=>`<button type="button" class="chip${on?' on':''}" ${attr}="${v}">${esc(t)}</button>`;
+  $('fAcct').innerHTML='<span class="lbl">Akun</span>'+chip('data-facct','','Semua',!ui.fAcct)+ACCOUNTS.map(a=>chip('data-facct',a.id,a.name,ui.fAcct===a.id)).join('');
+  $('fPlat').innerHTML='<span class="lbl">Toko</span>'+chip('data-fplat','','Semua',!ui.fPlat)+Object.entries(PLATS).map(([k,n])=>chip('data-fplat',k,n,ui.fPlat===k)).join('');
+}
+function cardsHtml(){
+  const P=fmtPct(settings.pct);
+  const st=(id,label,tip,cls)=>`<div class="stat ${cls||''}"><span>${label}${tip?` <i class="tipi" data-tip="${esc(tip)}">${ic('info')}</i>`:''}</span><strong id="${id}">Rp0</strong></div>`;
+  if(mode==='inv')return [
+    st('cCair','Total uang cair','Total uang cair dari order yang tampil (sesuai filter).'),
+    st('cMo','Modal + operasional','Total modal × qty dan biaya operasional semua paket.'),
+    st('cGross','Total profit','Uang cair − modal − operasional, sebelum dibagi ke investor.','netc'),
+    st('cInv',invCardLabel(),isNewS()?P+' dari profit tiap paket. Paket yang rugi tidak dihitung.':'Komisi nominal per order (skema lama) × jumlah order.','invc')
+  ].join('');
+  return [
+    st('cCair','Total uang cair'),
+    st('cInv',invCardLabel(),isNewS()?P+' dari profit tiap paket, otomatis.':'Komisi nominal per order yang kamu isi (skema lama).','invc'),
+    st('cProfit','Total profit','Uang cair − modal − operasional − '+(isNewS()?'bagian investor.':'komisi investor.'),'netc'),
+    st('cNeg','Potongan negatif','Nominal negatif, langsung mengurangi untung tanpa modal.','tdkc'),
+    st('cNet','Untung bersih','Total profit ditambah potongan negatif.','netc')
+  ].join('');
 }
 function idsBody(g){
   const byId=(x,y)=>x.id<y.id?-1:x.id>y.id?1:0;
@@ -894,20 +1062,26 @@ function idsRow(g){
   const th=(t,c)=>`<th class="${c||''}" style="cursor:default">${t}</th>`;
   const ob=(d,a,tip)=>`<button type="button" class="${ui.ongSort===d?'on':''}" data-ongsort="${d}" data-tip="${tip}">${a}</button>`;
   const thOng=`<th class="num" style="cursor:default"><span class="pf-th">Ongkir<span class="pf-sorts">${ob(-1,'▼','Ongkir termahal dulu')}${ob(1,'▲','Ongkir termurah dulu')}</span></span></th>`;
-  return `<tr class="pf-ids"><td colspan="9"><div style="margin-bottom:8px"><b>${g.rows.length} order</b> <span class="muted">pada kelompok ini</span></div><div class="tablewrap" style="max-height:320px;overflow:auto"><table style="min-width:0"><thead><tr>${th('Order ID')}${th('Uang cair','num')}${thOng}${th('Komisi afiliasi','num')}${th('Tgl dibuat')}${th('Tgl bayar')}</tr></thead><tbody>${idsBody(g)}</tbody></table></div></td></tr>`;
+  return `<tr class="pf-ids"><td colspan="9"><div style="margin-bottom:8px"><b>${g.rows.length} order</b> <span class="muted">pada kelompok ini</span> ${tbadge(g.sk)}</div><div class="tablewrap" style="max-height:320px;overflow:auto"><table style="min-width:0"><thead><tr>${th('Order ID')}${th('Uang cair','num')}${thOng}${th('Komisi afiliasi','num')}${th('Tgl dibuat')}${th('Tgl bayar')}</tr></thead><tbody>${idsBody(g)}</tbody></table></div></td></tr>`;
 }
 function negBox(){
   const l=summary.neg,th=(t,c)=>`<th class="${c||''}" style="cursor:default">${t}</th>`;
   return `<div class="pf-ids pf-negbox"><div style="margin-bottom:8px"><b>${l.length} order</b> <span class="muted">potongan negatif, urut dari yang terbesar</span></div><div class="tablewrap" style="max-height:360px;overflow:auto"><table style="min-width:0"><thead><tr>${th('Order ID')}${th('Potongan','num')}${th('Tgl bayar')}${th('Produk')}</tr></thead><tbody>${l.map(r=>`<tr><td class="id">${esc(r.id)}<button type="button" class="ib sm" style="margin-left:8px;vertical-align:middle" data-act="clip" data-id="${esc(r.id)}" data-tip="Salin order ID">${ic('copy')}</button></td><td class="num neg">${rp(r.bayar)}</td><td>${showDate(r.tp)||'-'}</td><td>${esc(r.produk)}</td></tr>`).join('')}</tbody></table></div></div>`;
 }
+const thBase=(t,tip,c)=>`<th class="${c||''}" data-tip="${esc(tip)}">${t}</th>`;
+const thSort=(t,tip,key)=>{const on=d=>ui.sort===key&&ui.dir===d?'on':'';return `<th class="num" data-tip="${esc(tip)}"><span class="pf-th">${t}<span class="pf-sorts"><button type="button" class="${on(-1)}" data-pfsort="${key}:-1" data-tip="Urutkan tertinggi dulu">▼</button><button type="button" class="${on(1)}" data-pfsort="${key}:1" data-tip="Urutkan terendah dulu">▲</button></span></span></th>`};
+const isOpen=g=>ui.open.has(g.uid);
+
+/* ---------- admin: kelola satu toko ---------- */
 function renderProfit(){
-  const T0=totals(),nSug=groups.filter(g=>!filled(g.key)&&suggestion(g)).length;
-  visible=ui.onlyEmpty?groups.filter(g=>!filled(g.key)):groups;
-  const help='Order dikelompokkan kalau nama barang dan uang cairnya sama. Isi modal, biaya operasional, dan komisi investor per paket. Kelompok yang modalnya kosong dihitung profit Rp0. Kotak kecil ✕ di samping modal untuk qty: modal dan operasional dikali qty, komisi tidak. Semua isian dan rekap tersimpan otomatis di Spreadsheet.';
+  $('cards').className='cards five';$('cards').innerHTML=cardsHtml();
+  const T0=totals(),nSug=groups.filter(g=>!filled(g)&&suggestion(g)).length,P=fmtPct(settings.pct);
+  visible=ui.onlyEmpty?groups.filter(g=>!filled(g)):groups;
+  const help='Order dikelompokkan kalau nama barang dan uang cairnya sama. Isi modal dan biaya operasional per paket. '+(isNewS()?'Bagian investor '+P+' dari profit tiap paket dihitung otomatis.':'Skema lama: isi komisi investor per order.')+' Kelompok yang modalnya kosong dihitung profit Rp0. Kotak kecil ✕ di samping modal untuk qty: modal dan operasional dikali qty. Semua isian dan rekap tersimpan otomatis di Spreadsheet.';
   let h=`<div class="pf-top"><div class="pf-title"><b>Hitung profit</b><span class="muted">${esc(periodText())}</span> <i class="tipi" data-tip="${esc(help)}">${ic('info')}</i></div><div class="pf-tools">`+
     `<button type="button" class="btn pf-flt ${ui.onlyEmpty?'on':''}" data-act="empty" data-tip="Tampilkan hanya kelompok yang modalnya belum diisi">Belum diisi modal <b>${T0.miss}</b></button>`+
     `<button type="button" class="ib" data-act="suggestall" ${nSug?'':'disabled'} data-tip="Isi ${nSug} kelompok kosong dari modal barang yang sama (nominal terdekat)">${ic('zap')}</button>`+
-    `<details class="pop"><summary class="ib" data-tip="Isi biaya operasional / komisi investor yang sama untuk semua kelompok yang tampil">${ic('pencil')}</summary><div class="pop-body"><label>Biaya operasional per paket</label><input type="text" id="bo" class="pf-in w" inputmode="decimal" placeholder="mis. 1.500"><label>Komisi investor per paket</label><input type="text" id="bk" class="pf-in w" inputmode="decimal" placeholder="mis. 2.000"><button class="btn primary" data-act="apply" type="button">Terapkan ke semua</button></div></details>`+
+    `<details class="pop"><summary class="ib" data-tip="Isi biaya operasional${isNewS()?'':' dan komisi'} yang sama untuk semua kelompok yang tampil">${ic('pencil')}</summary><div class="pop-body"><label>Biaya operasional per paket</label><input type="text" id="bo" class="pf-in w" inputmode="decimal" placeholder="mis. 1.500">${isNewS()?'':'<label>Komisi investor per order</label><input type="text" id="bk" class="pf-in w" inputmode="decimal" placeholder="mis. 1.000">'}<button class="btn primary" data-act="apply" type="button">Terapkan ke semua</button></div></details>`+
     `<button type="button" class="ib" data-act="owners" data-tip="Atur owner tiap produk">${ic('eyeoff')}</button>`+
     `<button type="button" class="ib" data-act="history" data-tip="Riwayat rekap yang tersimpan otomatis">${ic('clock')}</button>`+
     `<button type="button" class="ib" data-act="backup" data-tip="Unduh cadangan modal ke file JSON">${ic('save')}</button>`+
@@ -921,24 +1095,22 @@ function renderProfit(){
     const mm=[...summary.missMonths].sort().map(monthName).join(', ');
     h+=`<div class="notice" style="display:block">${summary.missing} order sudah cair tapi data produknya belum ada${mm?' (pesanan dibuat '+esc(mm)+')':''}. Upload file ${cur.plat==='shopee'?'Pesanan Shopee':'Semua pesanan'} ${mm?'bulan itu':'yang mencakup periodenya'}.</div>`;
   }
-  if(!groups.length){$('profit').innerHTML=h+'<div class="empty">Belum ada order dengan uang cair positif untuk owner dan filter ini.</div>';updateNumbers();return}
+  if(!groups.length){$('profit').innerHTML=h+`<div class="empty">${isNewS()&&!settings.cutoff?'Tentukan <b>tanggal cut off</b> dulu (di kanan atas). Selama belum ada, semua order masih dihitung di skema lama.':'Belum ada order dengan uang cair positif untuk owner dan filter ini.'}</div>`;updateNumbers();return}
   if(!visible.length){$('profit').innerHTML=h+'<div class="empty">Semua kelompok sudah diisi modalnya.</div>';updateNumbers();return}
   h+=`<div class="pf-warn" id="pfMiss"></div>`;
-  const th=(t,tip,c)=>`<th class="${c||''}" data-tip="${esc(tip)}">${t}</th>`;
-  const thS=(t,tip,key)=>{const on=d=>ui.sort===key&&ui.dir===d?'on':'';return `<th class="num" data-tip="${esc(tip)}"><span class="pf-th">${t}<span class="pf-sorts"><button type="button" class="${on(-1)}" data-pfsort="${key}:-1" data-tip="Urutkan tertinggi dulu">▼</button><button type="button" class="${on(1)}" data-pfsort="${key}:1" data-tip="Urutkan terendah dulu">▲</button></span></span></th>`};
-  h+=`<div class="tablewrap"><table class="pf-tbl" style="min-width:1100px"><thead><tr>${th('Nama kelompok','Nama barang. Kalau satu barang punya beberapa nominal, diberi (1), (2), dst.')}${thS('Order','Jumlah order dalam kelompok ini','n')}${th('Cair / order','Rata-rata uang cair per order. Di bawahnya: kisaran terendah sampai tertinggi.','num')}${thS('Total cair','Total uang cair semua order di kelompok ini','sum')}${th('Modal × qty','Modal per paket. Kotak kecil = qty; qty mengalikan modal dan operasional. Kosong = 1.','num')}${th('Operasional','Biaya operasional per paket (ikut dikali qty)','num')}${th('Komisi investor','Komisi investor per paket (tidak dikali qty)','num')}${thS('Profit / paket','Rata-rata profit per paket = uang cair − modal×qty − operasional×qty − komisi','per')}${thS('Total profit','Profit per paket × jumlah order','tot')}</tr></thead><tbody>`;
+  h+=`<div class="tablewrap"><table class="pf-tbl" style="min-width:1100px"><thead><tr>${thBase('Nama kelompok','Nama barang. Kalau satu barang punya beberapa nominal, diberi (1), (2), dst.')}${thSort('Order','Jumlah order dalam kelompok ini','n')}${thBase('Cair / order','Rata-rata uang cair per order. Di bawahnya: kisaran terendah sampai tertinggi.','num')}${thSort('Total cair','Total uang cair semua order di kelompok ini','sum')}${thBase('Modal × qty','Modal per paket. Kotak kecil = qty; qty mengalikan modal dan operasional. Kosong = 1.','num')}${thBase('Operasional','Biaya operasional per paket (ikut dikali qty)','num')}${isNewS()?thBase('Investor '+P,'Bagian investor per paket = '+P+' × (uang cair − modal×qty − operasional×qty). Otomatis, tidak perlu diisi.','num'):thBase('Komisi investor','Skema lama: komisi nominal per order (tidak dikali qty)','num')}${thSort('Profit / paket','Profit per paket setelah dipotong '+(isNewS()?'bagian':'komisi')+' investor','per')}${thSort('Total profit','Profit per paket × jumlah order','tot')}</tr></thead><tbody>`;
   visible.forEach((g,i)=>{
-    const s=db.modal.get(g.key)||{},sg=filled(g.key)?null:suggestion(g);
+    const s=db.modal.get(g.key)||{},sg=filled(g)?null:suggestion(g);
     const multi=g.label!==g.name;
     const rng=Math.round(g.min)!==Math.round(g.max)?`<br><small class="zero">${rp(g.min)} – ${rp(g.max)}</small>`:'';
-    h+=`<tr><td class="nm">${esc(g.label)}<div class="acts"><button type="button" class="ib sm ${ui.open.has(g.key)?'on':''}" data-act="ids" data-i="${i}" data-tip="${ui.open.has(g.key)?'Sembunyikan daftar order':'Lihat '+g.n+' order ID beserta uang cairnya'}">${ic('list')}</button>${multi?`<button type="button" class="ib sm" data-act="copy" data-i="${i}" data-tip="Salin modal, operasional, dan komisi ke semua nominal lain dari barang ini (qty tidak ikut)">${ic('copy')}</button>`:''}${sg?`<button type="button" class="ib sm" data-act="suggest" data-i="${i}" data-tip="${esc('Pakai modal '+sg.s.m+(sg.s.q?' × '+sg.s.q:'')+' dari nominal '+rp(sg.norm))}">${ic('zap')}</button>`:''}</div></td><td class="num">${g.n}</td><td class="num">${rp(g.amt)}${rng}</td><td class="num">${rp(g.sum)}</td>`+
+    h+=`<tr><td class="nm">${esc(g.label)}<div class="acts"><button type="button" class="ib sm ${isOpen(g)?'on':''}" data-act="ids" data-i="${i}" data-tip="${isOpen(g)?'Sembunyikan daftar order':'Lihat '+g.n+' order ID beserta uang cairnya'}">${ic('list')}</button>${multi?`<button type="button" class="ib sm" data-act="copy" data-i="${i}" data-tip="Salin modal, operasional${isNewS()?'':', dan komisi'} ke semua nominal lain dari barang ini (qty tidak ikut)">${ic('copy')}</button>`:''}${sg?`<button type="button" class="ib sm" data-act="suggest" data-i="${i}" data-tip="${esc('Pakai modal '+sg.s.m+(sg.s.q?' × '+sg.s.q:'')+' dari nominal '+rp(sg.norm))}">${ic('zap')}</button>`:''}</div></td><td class="num">${g.n}</td><td class="num">${rp(g.amt)}${rng}</td><td class="num">${rp(g.sum)}</td>`+
       `<td class="num" style="white-space:nowrap"><input class="pf-in pf-m" type="text" inputmode="decimal" data-i="${i}" data-f="m" value="${esc(s.m||'')}" placeholder="0" aria-label="Modal"> <span class="zero">×</span> <input class="pf-in pf-q" type="text" inputmode="numeric" data-i="${i}" data-f="q" value="${esc(s.q||'')}" placeholder="1" aria-label="Qty"></td>`+
       `<td class="num"><input class="pf-in" type="text" inputmode="decimal" data-i="${i}" data-f="o" value="${esc(s.o||'')}" placeholder="0" aria-label="Operasional"></td>`+
-      `<td class="num"><input class="pf-in" type="text" inputmode="decimal" data-i="${i}" data-f="k" value="${esc(s.k||'')}" placeholder="0" aria-label="Komisi investor"></td>`+
-      `<td class="num" id="pfP${i}"></td><td class="num" id="pfT${i}"></td></tr>`+(ui.open.has(g.key)?idsRow(g):'');
+      (isNewS()?`<td class="num" id="pfI${i}"></td>`:`<td class="num"><input class="pf-in" type="text" inputmode="decimal" data-i="${i}" data-f="k" value="${esc(s.k||'')}" placeholder="0" aria-label="Komisi investor"></td>`)+`<td class="num" id="pfP${i}"></td><td class="num" id="pfT${i}"></td></tr>`+(isOpen(g)?idsRow(g):'');
   });
   h+=`<tr class="pf-total" id="pfTotal"></tr></tbody></table></div>`;
-  h+=`<div class="pf-grand"><span>Total profit semua kelompok <i class="tipi" data-tip="Total uang cair − total modal − total biaya operasional − total komisi investor">${ic('info')}</i></span><strong id="pfGrand"></strong></div>`;
+  h+=`<div class="pf-grand"><span>${isNewS()?'Bagian investor '+P:'Total komisi investor'} <i class="tipi" data-tip="Disetor ke investor. Lihat pembagiannya di Laporan bagi hasil.">${ic('info')}</i></span><strong id="pfInvG" style="color:var(--accent)"></strong></div>`;
+  h+=`<div class="pf-grand" style="margin-top:8px"><span>Total profit semua kelompok <i class="tipi" data-tip="Total uang cair − total modal − total biaya operasional − ${isNewS()?'bagian':'komisi'} investor">${ic('info')}</i></span><strong id="pfGrand"></strong></div>`;
   $('profit').innerHTML=h+tail();updateNumbers();
 }
 function tail(){
@@ -952,22 +1124,67 @@ function tail(){
 /* hanya angka yang diperbarui saat mengetik, supaya kursor tidak lompat */
 function updateNumbers(){
   const T=totals(),set=(id,v,c)=>{const e=$(id);if(e){e.textContent=v;if(c!==undefined)e.className=c}};
-  set('cCair',rp(T.cair));set('cProfit',rp(T.p));set('cNeg',rp(T.neg));set('cNet',rp(T.net));
-  visible.forEach((g,i)=>{const c=calc(g);set('pfP'+i,rp(c.per),'num '+(c.per<0?'neg':''));set('pfT'+i,rp(c.tot),'num '+(c.tot<0?'neg':'pos'))});
+  set('cCair',rp(T.cair));set('cInv',rp(T.inv));set('cProfit',rp(T.p));set('cNeg',rp(T.neg));set('cNet',rp(T.net));
+  set('cMo',rp(T.m+T.o));set('cGross',rp(T.gross));
+  [['cProfit',T.p],['cGross',T.gross],['cNet',T.net]].forEach(([id,v])=>{const e=$(id);if(e)e.style.color=v<0?'var(--bad)':''});
+  if(mode==='inv')return;
+  visible.forEach((g,i)=>{const c=calc(g);set('pfI'+i,filled(g)?rp(c.inv):'-','num zero');set('pfP'+i,rp(c.per),'num '+(c.per<0?'neg':''));set('pfT'+i,rp(c.tot),'num '+(c.tot<0?'neg':'pos'))});
   const tr=$('pfTotal');
-  if(tr)tr.innerHTML=`<td>TOTAL</td><td class="num">${T.n}</td><td class="num"></td><td class="num">${rp(T.cair)}</td><td class="num" data-tip="Total modal (modal × qty × jumlah order)">${rp(T.m)}</td><td class="num" data-tip="Total operasional">${rp(T.o)}</td><td class="num" data-tip="Total komisi investor">${rp(T.k)}</td><td class="num"></td><td class="num">${rp(T.p)}</td>`;
-  set('pfGrand',rp(T.p),T.p<0?'neg':'pos');set('pfNet',rp(T.net),T.net<0?'neg':'pos');
+  if(tr)tr.innerHTML=`<td>TOTAL</td><td class="num">${T.n}</td><td class="num"></td><td class="num">${rp(T.cair)}</td><td class="num" data-tip="Total modal (modal × qty × jumlah order)">${rp(T.m)}</td><td class="num" data-tip="Total operasional">${rp(T.o)}</td><td class="num" data-tip="Total ${isNewS()?'bagian':'komisi'} investor">${rp(T.inv)}</td><td class="num"></td><td class="num">${rp(T.p)}</td>`;
+  set('pfInvG',rp(T.inv));set('pfGrand',rp(T.p),T.p<0?'neg':'pos');set('pfNet',rp(T.net),T.net<0?'neg':'pos');
   set('pfMiss',T.miss?T.miss+' dari '+groups.length+' kelompok belum diisi modalnya, jadi profitnya dihitung Rp0 (belum bersih) dan tidak masuk total profit.':'');
 }
+
+/* ---------- laporan bagi hasil internal (gabungan semua toko) ---------- */
+function renderInv(){
+  $('cards').className='cards';$('cards').innerHTML=cardsHtml();
+  const T=totals(),P=fmtPct(settings.pct);
+  visible=groups;
+  let h=`<div class="pf-top"><div class="pf-title"><b>Laporan per paket</b><span class="muted">${esc(periodText())}</span> <i class="tipi" data-tip="${esc('Order dikelompokkan per toko, nama barang, dan uang cair. '+(isNewS()?'Bagian investor = '+P+' × profit per paket.':'Skema lama: komisi investor nominal per order.')+' Klik ikon daftar untuk melihat order ID di tiap kelompok.')}">${ic('info')}</i></div><div class="pf-tools">`+
+    `<button type="button" class="ib primary" data-act="excel" data-tip="Unduh laporan ini sebagai file Excel">${ic('download')} Excel</button></div></div>`;
+  if(summary.missing)h+=`<div class="notice" style="display:block">${summary.missing} order sudah cair tapi data produknya belum diupload, jadi masih tercatat sebagai "order tidak ditemukan".</div>`;
+  if(T.miss)h+=`<div class="pf-warn">${T.miss} dari ${groups.length} kelompok belum diisi modalnya, jadi ${isNewS()?'bagian':'komisi'} investornya belum dihitung (Rp0).</div>`;
+  if(!groups.length){$('profit').innerHTML=h+`<div class="empty">${isNewS()&&!settings.cutoff?'Tentukan <b>tanggal cut off</b> dulu. Selama belum ada, semua order masih dihitung di skema lama.':'Belum ada order untuk filter ini.'}</div>`+jatahBox(T);updateNumbers();return}
+  h+=`<div class="tablewrap"><table class="pf-tbl" style="min-width:1100px"><thead><tr>${thBase('Nama kelompok','Nama barang dan asal toko. Kalau satu barang punya beberapa nominal, diberi (1), (2), dst.')}${thSort('Order','Jumlah order dalam kelompok ini','n')}${thBase('Cair / order','Rata-rata uang cair per order. Di bawahnya: kisaran terendah sampai tertinggi.','num')}${thSort('Total cair','Total uang cair semua order di kelompok ini','sum')}${thBase('Modal × qty','Modal per paket (sudah dikali qty)','num')}${thBase('Operasional','Biaya operasional per paket','num')}${thSort('Profit / paket','Uang cair − modal − operasional, sebelum dibagi','per')}${thBase(invLabel(),isNewS()?'Bagian investor per paket':'Komisi investor per order','num')}${thSort('Total investor',(isNewS()?'Bagian':'Komisi')+' investor per paket × jumlah order','tot')}</tr></thead><tbody>`;
+  groups.forEach((g,i)=>{
+    const c=calc(g),f=filled(g);
+    const rng=Math.round(g.min)!==Math.round(g.max)?`<br><small class="zero">${rp(g.min)} – ${rp(g.max)}</small>`:'';
+    h+=`<tr><td class="nm">${esc(g.label)}<br>${tbadge(g.sk)}<div class="acts"><button type="button" class="ib sm ${isOpen(g)?'on':''}" data-act="ids" data-i="${i}" data-tip="${isOpen(g)?'Sembunyikan daftar order':'Lihat '+g.n+' order ID'}">${ic('list')}</button></div></td><td class="num">${g.n}</td><td class="num">${rp(g.amt)}${rng}</td><td class="num">${rp(g.sum)}</td>`+
+      (f?`<td class="num">${rp(c.mo)}</td><td class="num">${rp(c.op)}</td><td class="num ${c.gross<0?'neg':''}">${rp(c.gross)}</td><td class="num">${rp(c.inv)}</td><td class="num pos">${rp(c.invTot)}</td>`
+        :`<td class="num"><span class="ro">belum diisi</span></td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num zero">Rp0</td>`)+
+      `</tr>`+(isOpen(g)?idsRow(g):'');
+  });
+  h+=`<tr class="pf-total"><td>TOTAL</td><td class="num">${T.n}</td><td class="num"></td><td class="num">${rp(T.cair)}</td><td class="num" data-tip="Total modal">${rp(T.m)}</td><td class="num" data-tip="Total operasional">${rp(T.o)}</td><td class="num" data-tip="Total profit sebelum dibagi">${rp(T.gross)}</td><td class="num"></td><td class="num">${rp(T.inv)}</td></tr></tbody></table></div>`;
+  h+=`<div class="pf-grand"><span>Total ${isNewS()?'bagian investor '+P:'komisi investor'} <small class="muted">${esc(periodText())}</small></span><strong style="color:var(--accent)">${rp(T.inv)}</strong></div>`;
+  h+=jatahBox(T)+perStoreBox();
+  $('profit').innerHTML=h;updateNumbers();
+}
+function jatahBox(T){
+  const l=jatah(T.inv),th=(t,c)=>`<th class="${c||''}" style="cursor:default">${t}</th>`;
+  let h=`<div class="secbox"><h3>Pembagian jatah investor</h3><div class="muted" style="font-size:12.5px">Dibagi otomatis dari total investor di atas (${esc(SCHEME_NAME[ui.scheme].toLowerCase())}, ikut filter tanggal, akun, dan toko).</div>`;
+  if(!l.length)return h+`<div class="empty" style="padding:18px">Belum ada investor. Klik <b>Kelola investor</b> untuk menambahkan.</div></div>`;
+  h+=`<div class="tablewrap"><table class="jatah" style="min-width:0"><thead><tr>${th('Investor')}${th('Porsi','num')}${th('Jatah','num')}</tr></thead><tbody>`+
+    l.map(x=>`<tr><td>${esc(x.nama)}</td><td class="num">${fmtPct(x.share*100)}</td><td class="num">${rp(x.nominal)}</td></tr>`).join('')+
+    `<tr class="pf-total"><td>TOTAL</td><td class="num">100%</td><td class="num">${rp(T.inv)}</td></tr></tbody></table></div></div>`;
+  return h;
+}
+function perStoreBox(){
+  const th=(t,c)=>`<th class="${c||''}" style="cursor:default">${t}</th>`,m=new Map();
+  for(const g of groups){const c=calc(g),o=m.get(g.sk)||m.set(g.sk,{n:0,cair:0,gross:0,inv:0}).get(g.sk);o.n+=g.n;o.cair+=g.sum;o.gross+=c.gTot;o.inv+=c.invTot}
+  if(m.size<2)return '';
+  return `<div class="secbox"><h3>Rincian per toko</h3><div class="tablewrap"><table style="min-width:0"><thead><tr>${th('Toko')}${th('Order','num')}${th('Total cair','num')}${th('Profit','num')}${th('Bagian investor','num')}</tr></thead><tbody>`+
+    STORE_ORDER.filter(k=>m.has(k)).map(k=>{const o=m.get(k);return `<tr><td>${tbadge(k)}</td><td class="num">${o.n}</td><td class="num">${rp(o.cair)}</td><td class="num">${rp(o.gross)}</td><td class="num">${rp(o.inv)}</td></tr>`}).join('')+
+    `</tbody></table></div></div>`;
+}
 $('profit').addEventListener('input',e=>{
-  const el=e.target.closest('.pf-in[data-i]');if(!el)return;
+  const el=e.target.closest('.pf-in[data-i]');if(!el||!isAdmin()||mode!=='store')return;
   const g=visible[+el.dataset.i];if(!g)return;
   const s=db.modal.get(g.key)||{m:'',q:'',o:'',k:''};
   s[el.dataset.f]=el.value;db.modal.set(g.key,s);touchModal(g.key);updateNumbers();
 });
 $('profit').addEventListener('toggle',e=>{if(e.target.id==='rulesBox')ui.rulesOpen=e.target.open},true);
 $('profit').addEventListener('change',e=>{
-  const el=e.target.closest('[data-rf]');if(!el)return;
+  const el=e.target.closest('[data-rf]');if(!el||!isAdmin())return;
   const r=db.rules[+el.dataset.ri];if(!r)return;
   r[el.dataset.rf]=el.value;saveRules();render();
 });
@@ -982,9 +1199,16 @@ document.addEventListener('click',e=>{
   if(os){const d=+os.dataset.ongsort;ui.ongSort=ui.ongSort===d?0:d;hideTip();render();return}
   const so=e.target.closest('[data-pfsort]');
   if(so){const [k,d]=so.dataset.pfsort.split(':'),dd=+d;if(ui.sort===k&&ui.dir===dd)ui.sort='';else{ui.sort=k;ui.dir=dd}hideTip();render();return}
+  const sc=e.target.closest('[data-scheme]');
+  if(sc){if(sc.dataset.scheme!==ui.scheme){if(mode==='store'&&cur.acct)flushPendingNow();ui.scheme=sc.dataset.scheme;ls.set('hp_scheme',ui.scheme);ui.open=new Set();ui.onlyEmpty=false;ui.negOpen=false;render()}return}
+  const fa=e.target.closest('[data-facct]');
+  if(fa){ui.fAcct=fa.dataset.facct;ui.open=new Set();render();return}
+  const fp=e.target.closest('[data-fplat]');
+  if(fp){ui.fPlat=fp.dataset.fplat;ui.open=new Set();render();return}
   const b=e.target.closest('[data-act]');if(!b)return;
   const a=b.dataset.act,g=visible[+b.dataset.i];hideTip();
-  if(a==='ids'){ui.open.has(g.key)?ui.open.delete(g.key):ui.open.add(g.key);render()}
+  if(a==='ids'){ui.open.has(g.uid)?ui.open.delete(g.uid):ui.open.add(g.uid);render()}
+  else if(a==='investors')investorModal();
   else if(a==='neg'){ui.negOpen=!ui.negOpen;render()}
   else if(a==='empty'){ui.onlyEmpty=!ui.onlyEmpty;render()}
   else if(a==='clip'){
@@ -994,7 +1218,7 @@ document.addEventListener('click',e=>{
   }
   else if(a==='suggest'){const s=suggestion(g);if(s){fillFrom(g,s);render()}}
   else if(a==='suggestall'){
-    const list=groups.filter(x=>!filled(x.key)&&suggestion(x));
+    const list=groups.filter(x=>!filled(x)&&suggestion(x));
     if(!list.length||!confirm('Isi '+list.length+' kelompok dengan modal barang yang sama (nominal terdekat)? Periksa lagi qty-nya setelah ini.'))return;
     list.forEach(x=>fillFrom(x,suggestion(x)));render();
   }
@@ -1005,7 +1229,7 @@ document.addEventListener('click',e=>{
     render();
   }
   else if(a==='apply'){
-    const o=$('bo').value.trim(),k=$('bk').value.trim();
+    const o=$('bo').value.trim(),k=$('bk')?$('bk').value.trim():'';if(!o&&!k)return;
     visible.forEach(x=>{const s=db.modal.get(x.key)||{m:'',q:'',o:'',k:''};if(o)s.o=o;if(k)s.k=k;db.modal.set(x.key,s);touchModal(x.key)});
     render();
   }
@@ -1072,7 +1296,7 @@ $('importFile').addEventListener('change',async e=>{
     const d=JSON.parse(await f.text());
     if(d.app!=='rekap-profit'||!d.isian)throw 0;
     const entries=Object.entries(d.isian).filter(([k])=>k.includes(SEP));
-    const clash=entries.filter(([k])=>filled(k)).length;
+    const clash=entries.filter(([k])=>String(db.modal.get(k)?.m??'').trim()).length;
     if(clash&&!confirm(clash+' kelompok sudah punya modal tersimpan dan akan ditimpa isi file. Lanjut?'))return;
     let n=0;
     for(const [k,s] of entries){
@@ -1094,44 +1318,70 @@ function backup(){
   a.download='cadangan-modal-'+fileTag()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 function excel(){
-  const T=totals(),E='';
-  const aoa=[[acctOf(cur.acct).name+' · '+PLATS[cur.plat]+' · Owner '+ui.own,periodText()],[],['Nama Kelompok','Jumlah Order','Rata-rata Uang Cair per Order','Total Uang Cair','Modal per Paket (sudah × qty)','Biaya Operasional per Paket (sudah × qty)','Komisi Investor per Paket','Profit per Paket (rata-rata)','Total Profit'],
-    ...groups.map(g=>{const c=calc(g);return [g.label,g.n,g.amt,g.sum,c.mo,c.op,c.ki,c.per,c.tot]}),
-    ['TOTAL',T.n,E,T.cair,E,E,E,E,T.p],['POTONGAN NEGATIF (nominal langsung)',summary.neg.length,E,E,E,E,E,E,T.neg],['UNTUNG BERSIH',E,E,E,E,E,E,E,T.net]];
-  const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:60},...Array(8).fill({wch:18})];
-  XLSX.utils.book_append_sheet(wb,ws,'Hitung Profit');XLSX.writeFile(wb,'profit-'+fileTag()+'-owner-'+ui.own+'.xlsx');
+  const T=totals(),E='',P=fmtPct(settings.pct);
+  let aoa,name;
+  if(mode==='inv'){
+    const filt=[ui.fAcct?acctOf(ui.fAcct).name:'Semua akun',ui.fPlat?PLATS[ui.fPlat]:'Semua toko'].join(' · ');
+    aoa=[['Laporan bagi hasil (internal) · '+filt,periodText(),schemeText()],[],['Toko','Nama Kelompok','Jumlah Order','Rata-rata Uang Cair per Order','Total Uang Cair','Modal per Paket (sudah × qty)','Operasional per Paket','Profit per Paket',invLabel()+' per Paket','Total '+invLabel()],
+      ...groups.map(g=>{const c=calc(g),f=filled(g);return [storeLabel(g.sk),g.label,g.n,g.amt,g.sum,f?c.mo:'belum diisi',f?c.op:E,f?c.gross:E,f?c.inv:E,c.invTot]}),
+      ['TOTAL',E,T.n,E,T.cair,E,E,T.gross,E,T.inv],[],['Pembagian jatah','Porsi','Jatah'],
+      ...jatah(T.inv).map(x=>[x.nama,Math.round(x.share*10000)/100+'%',x.nominal])];
+    name='laporan-bagi-hasil-'+(isNewS()?'skema-baru':'skema-lama')+'.xlsx';
+  }else{
+    aoa=[[acctOf(cur.acct).name+' · '+PLATS[cur.plat]+' · Owner '+ui.own,periodText(),schemeText()],[],['Nama Kelompok','Jumlah Order','Rata-rata Uang Cair per Order','Total Uang Cair','Modal per Paket (sudah × qty)','Biaya Operasional per Paket (sudah × qty)',invLabel()+' per Paket','Profit per Paket (setelah investor)','Total Profit'],
+      ...groups.map(g=>{const c=calc(g);return [g.label,g.n,g.amt,g.sum,c.mo,c.op,c.inv,c.per,c.tot]}),
+      ['TOTAL',T.n,E,T.cair,E,E,T.inv,E,T.p],['POTONGAN NEGATIF (nominal langsung)',summary.neg.length,E,E,E,E,E,E,T.neg],['UNTUNG BERSIH',E,E,E,E,E,E,E,T.net]];
+    name='profit-'+fileTag()+'-owner-'+ui.own+'-'+(isNewS()?'skema-baru':'skema-lama')+'.xlsx';
+  }
+  const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:mode==='inv'?26:60},{wch:mode==='inv'?60:18},...Array(8).fill({wch:18})];
+  XLSX.utils.book_append_sheet(wb,ws,mode==='inv'?'Bagi Hasil':'Hitung Profit');XLSX.writeFile(wb,name);
 }
 const fileTag=()=>(acctOf(cur.acct).name+'-'+cur.plat).toLowerCase().replace(/[^a-z0-9]+/g,'-');
 
-/* ---------- mulai ---------- */
-$('btnConn').addEventListener('click',()=>{const b=$('connBox');b.style.display=b.style.display==='none'?'block':'none'});
-$('btnReload').addEventListener('click',load);
-$('cSave').addEventListener('click',()=>{
-  const url=$('cUrl').value.trim(),key=$('cKey').value.trim();
-  if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)||!key){notice('Isi URL yang diakhiri /exec dan kunci rahasianya.',true);return}
-  ls.set('hp_url',url);ls.set('hp_key',key);$('btnReload').style.display='';if(!cur.acct)showAcctScreen();load();
+/* ---------- mulai: masuk & keluar ---------- */
+function showLogin(){
+  $('app').style.display='none';$('acctScreen').style.display='none';
+  $('btnLogout').style.display='none';$('btnReload').style.display='none';$('whoami').textContent='';
+  $('urlWrap').style.display=conn().url?'none':'';$('cUrl').value=conn().url||'';$('cKey').value='';
+  $('loginScreen').style.display='block';
+}
+async function doLogin(){
+  const url=API_URL||$('cUrl').value.trim(),key=$('cKey').value.trim();
+  if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)){notice('Isi URL Web app yang diakhiri /exec.',true);return}
+  if(!key){notice('Isi PIN dulu.',true);return}
+  if(!API_URL)ls.set('hp_url',url);forgetKey();($('cRemember').checked?ls:ss).set('hp_key',key);
+  mode='store';cur.acct='';load();
+}
+$('cSave').addEventListener('click',doLogin);
+$('cKey').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+$('btnLogout').addEventListener('click',()=>{
+  if(queue.length||pending.size){sendModal();notice('Tunggu sampai semua perubahan tersimpan, lalu keluar.');return}
+  forgetKey();ls.del('hp_role');location.reload();
 });
-$('cForget').addEventListener('click',()=>{ls.del('hp_url');ls.del('hp_key');location.reload()});
-/* ---------- pilih akun & toko ---------- */
+$('btnReload').addEventListener('click',load);
+
+/* ---------- pilih akun & toko (admin) ---------- */
 const initial=n=>n.trim()[0].toUpperCase();
 function showAcctScreen(){
-  if(loaded)flushPendingNow();
-  cur.acct='';$('app').style.display='none';$('ov').classList.remove('open');
+  if(loaded&&mode==='store')flushPendingNow();
+  mode='store';cur.acct='';$('app').style.display='none';$('ov').classList.remove('open');
   const last=ls.get('hp_acct');
   $('acctList').innerHTML=ACCOUNTS.map(a=>{
     const p=ls.get('hp_plat_'+a.id)||'tiktok';
     return `<button type="button" class="acct" data-acct="${a.id}"><span class="av" style="background:${a.color}">${esc(initial(a.name))}</span><span><b>${esc(a.name)}</b><small>Terakhir dibuka: ${PLATS[p]}</small></span>${a.id===last?'<span class="last">Terakhir dipakai</span>':''}</button>`;
-  }).join('');
+  }).join('')+`<button type="button" class="acct inv" data-acct="__inv"><span class="av">%</span><span><b>Laporan bagi hasil</b><small>Internal: gabungan semua akun &amp; toko, bagian investor, dan pembagian jatah</small></span></button>`;
   $('acctScreen').style.display='block';
 }
 $('acctList').addEventListener('click',e=>{
   const b=e.target.closest('[data-acct]');if(!b)return;
+  if(b.dataset.acct==='__inv'){showInvestorView();return}
   cur.acct=b.dataset.acct;cur.plat=ls.get('hp_plat_'+cur.acct)||'tiktok';ls.set('hp_acct',cur.acct);
   $('acctScreen').style.display='none';
   if(loaded)useStore();else notice('Memuat data dari Spreadsheet…');
 });
 /* tampilkan data akun + toko yang dipilih */
 function useStore(){
+  mode='store';
   db=dbs[sk()]||(dbs[sk()]=emptyDb());
   ui.open=new Set();ui.negOpen=false;ui.onlyEmpty=false;$('fSearch').value='';
   const a=acctOf(cur.acct);
@@ -1145,15 +1395,66 @@ function useStore(){
   $('acctScreen').style.display='none';$('app').style.display='block';
   notice('');render();
 }
+/* laporan bagi hasil internal: gabungan semua toko */
+function showInvestorView(){
+  if(loaded&&mode==='store'&&cur.acct)flushPendingNow();
+  mode='inv';cur.acct='';ui.open=new Set();ui.onlyEmpty=false;ui.negOpen=false;$('fSearch').value='';
+  document.title='Laporan bagi hasil (internal)';
+  $('acctScreen').style.display='none';$('app').style.display='block';
+  notice('');render();
+}
 $('btnAcct').addEventListener('click',showAcctScreen);
+$('schemeBar').addEventListener('change',e=>{
+  if(e.target.id!=='cutoffIn')return;
+  const v=e.target.value;
+  if(v&&!/^\d{4}-\d{2}-\d{2}$/.test(v))return;
+  if(settings.cutoff&&v!==settings.cutoff&&!confirm('Ubah tanggal cut off dari '+showDate(settings.cutoff)+' ke '+(v?showDate(v):'(kosong)')+'? Order akan dipindah ulang antara skema lama dan baru.')){e.target.value=settings.cutoff;return}
+  if(mode==='store'&&cur.acct)flushPendingNow();
+  settings.cutoff=v;saveCfg();toast(v?'Cut off: order mulai '+showDate(v)+' masuk skema baru':'Cut off dihapus, semua order masuk skema lama');render();scheduleSnap();
+});
+$('btnToStores').addEventListener('click',showAcctScreen);
 $('platSw').addEventListener('click',e=>{
   const b=e.target.closest('[data-plat]');if(!b||b.dataset.plat===cur.plat)return;
   flushPendingNow();
   cur.plat=b.dataset.plat;ls.set('hp_plat_'+cur.acct,cur.plat);useStore();
 });
 
-$('cUrl').value=conn().url;$('cKey').value=conn().key;
-if(conn().url&&conn().key){$('btnReload').style.display='';showAcctScreen();load()}else $('connBox').style.display='block';
+/* ---------- kelola investor (internal, hanya admin) ---------- */
+function investorModal(){
+  const rows=investors.length?investors.map(x=>({...x})):[1,2,3].map(i=>({nama:'Investor '+i,bagian:'1'}));
+  let pct=String(settings.pct).replace('.',',');
+  openModal('Kelola investor','Catatan internal untuk menghitung bagi hasil. Investor tidak punya akses ke aplikasi ini.','<div id="ivB"></div>');
+  const wOf=x=>{const v=parseNum(x.bagian);return v>0?v:String(x.bagian).trim()===''?1:0};
+  const sumW=()=>rows.reduce((a,x)=>a+wOf(x),0)||1;
+  const draw=()=>{
+    $('ivB').innerHTML=`<div class="xnote">Bagian investor = <b>persen</b> dari profit tiap paket (uang cair − modal − operasional). Total bagian itu lalu dibagi ke investor sesuai angka <b>Bagian</b>. Contoh: tiga investor masing-masing bagian 1 = dibagi rata, masing-masing 33,33%.</div>`+
+      `<div style="max-width:220px;margin-bottom:14px"><label>Persen untuk investor dari profit per paket</label><input type="text" id="ivPct" class="pf-in w" inputmode="decimal" value="${esc(pct)}"></div>`+
+      rows.map((x,i)=>`<div class="invrow" style="grid-template-columns:1.6fr 110px 34px"><div><label>Nama investor</label><input type="text" data-iv="${i}" data-f="nama" value="${esc(x.nama)}"></div><div><label>Bagian <span class="muted">(${fmtPct(wOf(x)/sumW()*100)})</span></label><input type="text" data-iv="${i}" data-f="bagian" value="${esc(x.bagian)}" inputmode="decimal"></div><button type="button" class="ib" data-ivdel="${i}" data-tip="Hapus investor ini" style="margin-bottom:1px">${ic('x')}</button></div>`).join('')+
+      `<div class="f-row2"><button type="button" class="btn" id="ivAdd">${ic('plus')} Tambah investor</button><span class="sp"></span><button type="button" class="btn primary" id="ivSave">${ic('check')} Simpan</button></div>`;
+  };
+  draw();
+  $('ivB').addEventListener('input',e=>{
+    if(e.target.id==='ivPct'){pct=e.target.value;return}
+    const el=e.target.closest('[data-iv]');if(!el)return;rows[+el.dataset.iv][el.dataset.f]=el.value;
+  });
+  $('ivB').addEventListener('change',e=>{if(e.target.dataset.f==='bagian')draw()});
+  $('ivB').addEventListener('click',e=>{
+    const d=e.target.closest('[data-ivdel]');if(d){rows.splice(+d.dataset.ivdel,1);draw();return}
+    if(e.target.closest('#ivAdd')){rows.push({nama:'',bagian:'1'});draw();return}
+    if(e.target.closest('#ivSave')){
+      const list=rows.map(x=>({nama:x.nama.trim(),bagian:x.bagian.trim()})).filter(x=>x.nama);
+      const p=parseNum(pct);
+      if(!(p>0&&p<=100)){alert('Persen investor harus antara 0 dan 100.');return}
+      if(new Set(list.map(x=>x.nama.toLowerCase())).size!==list.length){alert('Nama investor tidak boleh sama.');return}
+      investors=list;settings.pct=p;
+      saveCfg();
+      toast('Tersimpan');closeModal();
+    }
+  });
+}
+
+ls.del('hp_role');
+if(conn().url&&conn().key){mode='store';load()}else showLogin();
 </script>
 </body>
 </html>
